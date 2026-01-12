@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArenaFlux - The Crypto Engine for Competitive Gaming</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* Homepage specific styles */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: var(--spacing-2xl) var(--spacing-xl);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      margin-bottom: var(--spacing-lg);
+      font-size: var(--font-size-sm);
+      color: var(--color-cyan-bright);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--color-cyan-bright);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-size: var(--font-size-5xl);
+      line-height: 1.1;
+      margin-bottom: var(--spacing-lg);
+      animation: slideInDown 0.8s ease-out;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--color-purple-bright), var(--color-blue-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      max-width: 700px;
+      margin: 0 auto var(--spacing-2xl);
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--spacing-lg);
+      justify-content: center;
+      margin-bottom: var(--spacing-2xl);
+      animation: slideInUp 0.8s ease-out 0.2s both;
+    }
+
+    .countdown-section {
+      margin-top: var(--spacing-2xl);
+      animation: fadeIn 0.8s ease-out 0.4s both;
+    }
+
+    .countdown-label {
+      text-align: center;
+      text-transform: uppercase;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-lg);
+      letter-spacing: 2px;
+    }
+
+    #countdown {
+      background: rgba(124, 58, 237, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: var(--spacing-xl);
+      border-radius: var(--border-radius-xl);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .countdown-item {
+      background: rgba(6, 182, 212, 0.05);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: var(--spacing-lg) var(--spacing-md);
+      border-radius: var(--border-radius-lg);
+    }
+
+    .countdown-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-cyan-bright);
+      text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+      font-family: 'Courier New', monospace;
+    }
+
+    .countdown-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: var(--spacing-sm);
+    }
+
+    .how-it-works {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-purple-bright), var(--color-blue-bright));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+    }
+
+    .step-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .step-card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--color-purple-bright), var(--color-blue-bright));
+      border-radius: 50%;
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      margin-bottom: var(--spacing-lg);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    }
+
+    .step-card h3 {
+      margin-bottom: var(--spacing-md);
+      color: var(--color-text-primary);
+    }
+
+    .step-card p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .featured-games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-lg);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .game-card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+    }
+
+    .game-card:hover::before {
+      opacity: 1;
+    }
+
+    .game-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--spacing-md);
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-name {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-type {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-2xl);
+      text-align: center;
+      margin-top: var(--spacing-2xl);
+    }
+
+    .cta-section h2 {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .cta-section p {
+      margin-bottom: var(--spacing-lg);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: var(--font-size-3xl); }
+      .hero-buttons { flex-direction: column; width: 100%; }
+      .hero-buttons .btn { width: 100%; }
+      #countdown { padding: var(--spacing-lg); }
+      .countdown-number { font-size: 1.75rem; }
+    }
+    
+    @media (max-width: 480px) {
+      .hero-title { font-size: var(--font-size-2xl); }
+      .countdown-number { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NEW CLEAN BACKGROUND (keep this, remove old particles div) -->
+  <div class="bg">
+    <canvas id="ambient"></canvas>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge">
+        ◆ Next-Gen Gaming Engine Live on Beta Soon
+      </div>
+      <h1 class="hero-title">
+        ArenaFlux – The <span class="highlight">Crypto Engine</span> for Competitive Gaming
+      </h1>
+      <p class="hero-subtitle">
+        Play ranked matches, stake AFX, and let winners claim the prize pool while the platform grows sustainably
+      </p>
+      <div class="hero-buttons">
+        <a href="waitlist.html" class="btn btn-primary btn-lg">Join Waitlist</a>
+        <a href="roadmap.html" class="btn btn-secondary btn-lg">View Roadmap</a>
+      </div>
+
+      <div class="countdown-section">
+        <div class="countdown-label">ArenaFlux Beta Launch In</div>
+        <div id="countdown"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Turn every match into meaningful stakes in 4 simple steps</p>
+      </div>
+
+      <div class="how-it-works scroll-animate">
+        <div class="step-card scroll-animate">
+          <div class="step-number">1</div>
+          <h3>Buy AFX</h3>
+          <p>Purchase AFX tokens through our secure swap portal.</p>
+        </div>
+        <div class="step-card scroll-animate">
+          <div class="step-number">2</div>
+          <h3>Join Match</h3>
+          <p>Enter a ranked match or tournament for your favorite titles.</p>
+        </div>
+        <div class="step-card scroll-animate">
+          <div class="step-number">3</div>
+          <h3>Compete & Win</h3>
+          <p>Battle it out against players of your skill level.</p>
+        </div>
+        <div class="step-card scroll-animate">
+          <div class="step-number">4</div>
+          <h3>Claim Pool</h3>
+          <p>Winners receive prize pool automatically via smart contract.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Available Arenas</h2>
+        <p>Multiple titles supported for AFX-based competitive play</p>
+      </div>
+
+      <div class="featured-games">
+        <div class="game-card scroll-animate">
+          <div class="game-icon">⚔️</div>
+          <div class="game-name">CS2 Ranked</div>
+          <div class="game-type">5v5 Tactical</div>
+        </div>
+        <div class="game-card scroll-animate">
+          <div class="game-icon">💥</div>
+          <div class="game-name">Battle Royale</div>
+          <div class="game-type">Solo/Squad Survival</div>
+        </div>
+        <div class="game-card scroll-animate">
+          <div class="game-icon">🎮</div>
+          <div class="game-name">MOBA Clash</div>
+          <div class="game-type">5v5 Strategy</div>
+        </div>
+        <div class="game-card scroll-animate">
+          <div class="game-icon">🔫</div>
+          <div class="game-name">FPS Arenas</div>
+          <div class="game-type">Fast-Paced Action</div>
+        </div>
+        <div class="game-card scroll-animate">
+          <div class="game-icon">🥊</div>
+          <div class="game-name">Fighting Titles</div>
+          <div class="game-type">1v1 Combat</div>
+        </div>
+        <div class="game-card scroll-animate">
+          <div class="game-icon">🏎️</div>
+          <div class="game-name">Sports & Racing</div>
+          <div class="game-type">Competitive Events</div>
+        </div>
+      </div>
+
+      <div class="cta-section scroll-animate">
+        <h2>Ready to Compete?</h2>
+        <p>Join thousands of competitive players already waiting for ArenaFlux. Get early access to beta tournaments and exclusive AFX drops.</p>
+        <a href="waitlist.html" class="btn btn-primary btn-lg">Join the Waitlist Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

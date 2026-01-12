@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games & Tournaments - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .game-section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .game-category {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .game-item {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .game-item:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.2));
+      padding: var(--spacing-xl);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .game-icon {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .game-header-content h3 {
+      margin-bottom: var(--spacing-xs);
+      color: var(--color-text-primary);
+    }
+
+    .game-type-badge {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--color-cyan);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .game-body {
+      padding: var(--spacing-xl);
+    }
+
+    .game-body p {
+      margin-bottom: var(--spacing-md);
+      font-size: var(--font-size-sm);
+    }
+
+    .game-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+      padding-top: var(--spacing-lg);
+      border-top: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .detail-item {
+      text-align: center;
+    }
+
+    .detail-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--color-cyan-bright);
+    }
+
+    .tournament-features {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .feature-item {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .feature-content h4 {
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-cyan-bright);
+    }
+
+    .feature-content p {
+      font-size: var(--font-size-sm);
+      margin-bottom: 0;
+    }
+
+    .category-title {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-xl);
+      color: var(--color-text-primary);
+      border-left: 4px solid var(--color-purple-bright);
+      padding-left: var(--spacing-lg);
+    }
+
+    .coming-soon-badge {
+      display: inline-block;
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      color: var(--color-accent-pink);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-left: var(--spacing-sm);
+    }
+
+    @media (max-width: 768px) {
+      .game-details {
+        grid-template-columns: 1fr;
+      }
+
+      .game-header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NEW CLEAN BACKGROUND (same as homepage) -->
+  <div class="bg">
+    <canvas id="ambient"></canvas>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding-top: 100px;">
+      <div class="section-header">
+        <h2>Supported Arenas</h2>
+        <p>Join competitive matches across all major platforms and genres. Use AFX to stake your skills and claim the prize pool.</p>
+      </div>
+
+      <!-- Tactical Shooters -->
+      <div class="game-section scroll-animate">
+        <h3 class="category-title">Tactical Shooters <span class="coming-soon-badge">Launching Q1 2026</span></h3>
+        <div class="game-category">
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">⚔️</div>
+              <div class="game-header-content">
+                <h3>CS2 Ranked</h3>
+                <span class="game-type-badge">5v5 Tactical</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Premier tactical competitive platform. Join ranked 5v5 matches with $5 AFX entry fee. Top teams share 80% of the prize pool.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🎯</div>
+              <div class="game-header-content">
+                <h3>Valorant Competitive</h3>
+                <span class="game-type-badge">5v5 Tactical</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Agent-based tactical competition with unique abilities. $5 AFX per player. Skill-based ranking ensures balanced matches.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🔫</div>
+              <div class="game-header-content">
+                <h3>R6 Siege Ranked</h3>
+                <span class="game-type-badge">5v5 Strategic</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Siege-based competitive gameplay with destructible environments. Operator selection and map strategy determine winners.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Battle Royale -->
+      <div class="game-section scroll-animate">
+        <h3 class="category-title">Battle Royale <span class="coming-soon-badge">Launching Q1 2026</span></h3>
+        <div class="game-category">
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">💥</div>
+              <div class="game-header-content">
+                <h3>Warzone Tournament</h3>
+                <span class="game-type-badge">Solo/Squad Survival</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>100-player battle royale. $5 AFX entry. Top 3 winners share 70% of pool (40% / 20% / 10%). Perfect for quick tournaments.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Max Players</div>
+                  <div class="detail-value">100</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Prize to Top 3</div>
+                  <div class="detail-value">70%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🏝️</div>
+              <div class="game-header-content">
+                <h3>Fortnite Arena</h3>
+                <span class="game-type-badge">Solo/Duo/Squad</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Build, fight, and survive. Flexible team sizes (1-4 players). $5 AFX per entry. First-place winner takes the most significant share.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Team Sizes</div>
+                  <div class="detail-value">1-4</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🪂</div>
+              <div class="game-header-content">
+                <h3>Apex Legends Comp</h3>
+                <span class="game-type-badge">3v3 Teams</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Legends-based battle royale. $5 AFX per legend. Character abilities and team chemistry determine dominance in the arena.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Team Size</div>
+                  <div class="detail-value">3</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">3v3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBA -->
+      <div class="game-section scroll-animate">
+        <h3 class="category-title">MOBA & Strategy <span class="coming-soon-badge">Launching Q2 2026</span></h3>
+        <div class="game-category">
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🎮</div>
+              <div class="game-header-content">
+                <h3>League of Legends</h3>
+                <span class="game-type-badge">5v5 Strategy</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Teamfight tactics and objective control. $5 AFX per summoner. Champion selection and macro play decide tournament winners.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🌌</div>
+              <div class="game-header-content">
+                <h3>Dota 2 Open</h3>
+                <span class="game-type-badge">5v5 Complex</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Complex hero interactions and itemization. $5 AFX entry. Deep strategic gameplay rewards experience and team coordination.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🏆</div>
+              <div class="game-header-content">
+                <h3>Heroes of the Storm</h3>
+                <span class="game-type-badge">5v5 Action</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Fast-paced team-based action. $5 AFX per hero. Map control and team fights create exciting tournament moments.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fighting Games -->
+      <div class="game-section scroll-animate">
+        <h3 class="category-title">Fighting Games <span class="coming-soon-badge">Launching Q2 2026</span></h3>
+        <div class="game-category">
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🥊</div>
+              <div class="game-header-content">
+                <h3>Street Fighter 6</h3>
+                <span class="game-type-badge">1v1 Duels</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Classic fighting competition. $5 AFX per fighter. Bracket tournaments with best-of-3 matches. Pure skill determines the champion.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">1v1</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Format</div>
+                  <div class="detail-value">Bracket</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">⚡</div>
+              <div class="game-header-content">
+                <h3>Tekken 8 Ranked</h3>
+                <span class="game-type-badge">1v1 Combat</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Advanced fighting mechanics and character depth. $5 AFX stake. Defeat opponents in best-of-3 matches to advance.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">1v1</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">👊</div>
+              <div class="game-header-content">
+                <h3>Mortal Kombat 1</h3>
+                <span class="game-type-badge">1v1 Intense</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>High-damage combat with brutal finishes. $5 AFX per challenger. Brutal fatalities and skilled play reward tournament winners.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Match Type</div>
+                  <div class="detail-value">1v1</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Rounds</div>
+                  <div class="detail-value">Best of 3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sports & Racing -->
+      <div class="game-section scroll-animate">
+        <h3 class="category-title">Sports & Racing <span class="coming-soon-badge">Launching Q3 2026</span></h3>
+        <div class="game-category">
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🏎️</div>
+              <div class="game-header-content">
+                <h3>F1 24 Championship</h3>
+                <span class="game-type-badge">Racing</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>Realistic Formula 1 racing. $5 AFX per driver. Sprint and full-distance races. Best lap times and positioning determine winners.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Tracks</div>
+                  <div class="detail-value">Multi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">⚽</div>
+              <div class="game-header-content">
+                <h3>FC 25 Pro Clubs</h3>
+                <span class="game-type-badge">Football/Soccer</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>11v11 soccer competition. Teams compete for tournament glory. $5 AFX per player. Team chemistry and formations matter.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Team Size</div>
+                  <div class="detail-value">11v11</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-item scroll-animate">
+            <div class="game-header">
+              <div class="game-icon">🏀</div>
+              <div class="game-header-content">
+                <h3>NBA 2K25 Pro</h3>
+                <span class="game-type-badge">Basketball</span>
+              </div>
+            </div>
+            <div class="game-body">
+              <p>5v5 basketball action. Pro players and archetypes. $5 AFX per player. Team strategy and individual skill both crucial.</p>
+              <div class="game-details">
+                <div class="detail-item">
+                  <div class="detail-label">Team Size</div>
+                  <div class="detail-value">5v5</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Entry Fee</div>
+                  <div class="detail-value">$5 AFX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tournament Features -->
+      <div class="tournament-features scroll-animate">
+        <h3>Tournament Features & Formats</h3>
+        <div class="features-grid">
+          <div class="feature-item scroll-animate">
+            <div class="feature-icon">📊</div>
+            <div class="feature-content">
+              <h4>Ranked Ladders</h4>
+              <p>Climb seasonal leaderboards and earn exclusive AFX rewards based on your ranking.</p>
+            </div>
+          </div>
+          <div class="feature-item scroll-animate">
+            <div class="feature-icon">🎖️</div>
+            <div class="feature-content">
+              <h4>Seasonal Tournaments</h4>
+              <p>Monthly and quarterly tournaments with special prize pools and limited-edition NFT badges.</p>
+            </div>
+          </div>
+          <div class="feature-item scroll-animate">
+            <div class="feature-icon">🏆</div>
+            <div class="feature-content">
+              <h4>Championship Events</h4>
+              <p>Annual championship events across all games with massive prize pools for top-performing players.</p>
+            </div>
+          </div>
+          <div class="feature-item scroll-animate">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-content">
+              <h4>Skill-Based Matchmaking</h4>
+              <p>Advanced algorithms ensure players face opponents of similar AFX rankings for fair competition.</p>
+            </div>
+          </div>
+          <div class="feature-item scroll-animate">
+            <div class="feature-icon">👥</div>
+            <div class="feature-content">
+              <h4>Team Formats</h4>
+              <p>Create permanent teams, invite friends, and compete in organized league structures.</p>
+            </div>
+          </div>
+          <div class="feature-item scroll-animate">
+            <div class="feature-icon">📈</div>
+            <div class="feature-content">
+              <h4>Statistics & Analytics</h4>
+              <p>Detailed match stats, win rates, and performance metrics tracked on-chain forever.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

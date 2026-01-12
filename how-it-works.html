@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .model-section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .model-title {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-xl);
+      color: var(--color-text-primary);
+      border-left: 4px solid var(--color-purple-bright);
+      padding-left: var(--spacing-lg);
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-2xl);
+      align-items: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .model-content h3 {
+      margin-bottom: var(--spacing-md);
+      color: var(--color-cyan-bright);
+    }
+
+    .model-content p {
+      margin-bottom: var(--spacing-md);
+      line-height: 1.8;
+    }
+
+    .flow-diagram {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      position: relative;
+    }
+
+    .flow-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--spacing-lg);
+      position: relative;
+    }
+
+    .flow-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .flow-item::after {
+      content: '';
+      position: absolute;
+      left: 50px;
+      top: 60px;
+      width: 2px;
+      height: 30px;
+      background: linear-gradient(180deg, var(--color-purple-bright), transparent);
+    }
+
+    .flow-item:last-child::after {
+      display: none;
+    }
+
+    .flow-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--color-purple-bright), var(--color-blue-bright));
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: var(--font-size-lg);
+      flex-shrink: 0;
+      margin-right: var(--spacing-lg);
+    }
+
+    .flow-content h4 {
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-text-primary);
+    }
+
+    .flow-content p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: 0;
+    }
+
+    .pool-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+
+    .pool-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+
+    .pool-percentage {
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--color-purple-bright), var(--color-cyan-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .pool-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .transparency-section {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .transparency-section h3 {
+      color: var(--color-cyan-bright);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .transparency-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .transparency-item {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .transparency-item::before {
+      content: '✓';
+      color: var(--color-cyan-bright);
+      font-weight: 700;
+      font-size: var(--font-size-lg);
+      flex-shrink: 0;
+    }
+
+    .transparency-item p {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .model-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pool-split {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NEW CLEAN BACKGROUND (same as homepage) -->
+  <div class="bg">
+    <canvas id="ambient"></canvas>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding-top: 100px;">
+      <div class="section-header">
+        <h2>How ArenaFlux Works</h2>
+        <p>Detailed explanation of our tournament models and prize pool mechanics</p>
+      </div>
+
+      <!-- Team vs Team Model -->
+      <div class="model-section scroll-animate">
+        <h3 class="model-title">Team vs Team Model</h3>
+
+        <div class="model-grid">
+          <div class="model-content scroll-animate">
+            <h3>Standard Competitive Play</h3>
+            <p>In team-based competitions like CS2, each player contributes $5 USD worth of AFX tokens to the prize pool.</p>
+
+            <p><strong>Example: 5v5 Match</strong></p>
+            <ul style="margin-left: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+              <li>• Total 10 players × $5 AFX = $50 pool</li>
+              <li>• Winning team (5 players): Receives $40 (80%)</li>
+              <li>• Each winner gets: $8</li>
+              <li>• ArenaFlux platform: $10 (20%)</li>
+            </ul>
+
+            <p><strong>Why 80/20 Split?</strong></p>
+            <p>The 20% platform fee funds operations, server infrastructure, game integrations, and ongoing development—ensuring sustainable growth of the ArenaFlux ecosystem.</p>
+          </div>
+
+          <div class="flow-diagram scroll-animate">
+            <div class="flow-item">
+              <div class="flow-number">1</div>
+              <div class="flow-content">
+                <h4>Players Buy In</h4>
+                <p>10 players stake $5 AFX each = $50 pool</p>
+              </div>
+            </div>
+            <div class="flow-item">
+              <div class="flow-number">2</div>
+              <div class="flow-content">
+                <h4>Match Plays</h4>
+                <p>Teams compete in ranked match</p>
+              </div>
+            </div>
+            <div class="flow-item">
+              <div class="flow-number">3</div>
+              <div class="flow-content">
+                <h4>Result Verified</h4>
+                <p>Smart contract confirms match outcome</p>
+              </div>
+            </div>
+            <div class="flow-item">
+              <div class="flow-number">4</div>
+              <div class="flow-content">
+                <h4>Pool Distributed</h4>
+                <p>Winners auto-receive payouts instantly</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pool-split">
+          <div class="pool-box scroll-animate">
+            <div class="pool-percentage">80%</div>
+            <div class="pool-label">Winners Receive</div>
+          </div>
+          <div class="pool-box scroll-animate">
+            <div class="pool-percentage">20%</div>
+            <div class="pool-label">Platform Operations</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solo Battle Royale Model -->
+      <div class="model-section scroll-animate">
+        <h3 class="model-title">Solo Battle Royale Model</h3>
+
+        <div class="model-grid">
+          <div class="model-content scroll-animate">
+            <h3>Solo Survival Competition</h3>
+            <p>In solo Battle Royale tournaments, each player competes independently with a $5 AFX entry fee.</p>
+
+            <p><strong>Example: 100-Player Lobby</strong></p>
+            <ul style="margin-left: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+              <li>• Total 100 players × $5 AFX = $500 pool</li>
+              <li>• 1st Place: $200 (40%)</li>
+              <li>• 2nd Place: $100 (20%)</li>
+              <li>• 3rd Place: $50 (10%)</li>
+              <li>• ArenaFlux platform: $150 (30%)</li>
+            </ul>
+
+            <p><strong>Why Top 3 Only?</strong></p>
+            <p>Our model rewards skill with prize money for top performers while maintaining a sustainable platform fee to support continuous improvements and game integrations.</p>
+          </div>
+
+          <div class="flow-diagram scroll-animate">
+            <div class="flow-item">
+              <div class="flow-number">1</div>
+              <div class="flow-content">
+                <h4>Tournament Entry</h4>
+                <p>100 players stake $5 AFX = $500 pool</p>
+              </div>
+            </div>
+            <div class="flow-item">
+              <div class="flow-number">2</div>
+              <div class="flow-content">
+                <h4>Battle Royale</h4>
+                <p>Players compete for top 3 finishes</p>
+              </div>
+            </div>
+            <div class="flow-item">
+              <div class="flow-number">3</div>
+              <div class="flow-content">
+                <h4>SDK Verification</h4>
+                <p>Results verified via game server integration</p>
+              </div>
+            </div>
+            <div class="flow-item">
+              <div class="flow-number">4</div>
+              <div class="flow-content">
+                <h4>Tiered Payouts</h4>
+                <p>Winners auto-claim prizes instantly</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pool-split">
+          <div class="pool-box scroll-animate">
+            <div class="pool-percentage">40%</div>
+            <div class="pool-label">1st Place</div>
+          </div>
+          <div class="pool-box scroll-animate">
+            <div class="pool-percentage">20%</div>
+            <div class="pool-label">2nd Place</div>
+          </div>
+          <div class="pool-box scroll-animate">
+            <div class="pool-percentage">10%</div>
+            <div class="pool-label">3rd Place</div>
+          </div>
+          <div class="pool-box scroll-animate">
+            <div class="pool-percentage">30%</div>
+            <div class="pool-label">Platform</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparency & Security -->
+      <div class="transparency-section scroll-animate">
+        <h3>Transparency & Automated Fairness</h3>
+
+        <div class="transparency-list">
+          <div class="transparency-item scroll-animate">
+            <div>
+              <h4>Smart Contract Automation</h4>
+              <p>Prize distributions happen automatically when match results are confirmed—no manual processing, no delays.</p>
+            </div>
+          </div>
+          <div class="transparency-item scroll-animate">
+            <div>
+              <h4>Game Server Verification</h4>
+              <p>Our SDK verifies match results directly with official game servers, preventing fraud and ensuring fairness.</p>
+            </div>
+          </div>
+          <div class="transparency-item scroll-animate">
+            <div>
+              <h4>On-Chain Transparency</h4>
+              <p>All prize pools, fees, and distributions are recorded on-chain for full transparency and auditability.</p>
+            </div>
+          </div>
+          <div class="transparency-item scroll-animate">
+            <div>
+              <h4>Instant Settlement</h4>
+              <p>Winners receive payouts within seconds—no waiting periods, no intermediaries.</p>
+            </div>
+          </div>
+          <div class="transparency-item scroll-animate">
+            <div>
+              <h4>Skill-Based Matching</h4>
+              <p>Players are matched against competitors of similar AFX rankings to ensure balanced, competitive integrity.</p>
+            </div>
+          </div>
+          <div class="transparency-item scroll-animate">
+            <div>
+              <h4>Future DAO Governance</h4>
+              <p>Community will eventually govern fee structures, new game additions, and platform updates through decentralized voting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sustainability -->
+      <section style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1)); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--border-radius-xl); padding: var(--spacing-xl); margin-top: var(--spacing-2xl);">
+        <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg);">Platform Sustainability</h3>
+        <p style="margin-bottom: var(--spacing-md);">
+          ArenaFlux's platform fee model ensures long-term viability and continuous improvement:
+        </p>
+        <ul style="margin-left: var(--spacing-lg); color: var(--color-text-secondary);">
+          <li style="margin-bottom: var(--spacing-sm);"><strong>Server & Infrastructure:</strong> Maintain low-latency tournament servers globally</li>
+          <li style="margin-bottom: var(--spacing-sm);"><strong>Game Integrations:</strong> Fund partnerships and SDK development for new titles</li>
+          <li style="margin-bottom: var(--spacing-sm);"><strong>Player Ecosystem:</strong> Support affiliate programs, streamer incentives, and community rewards</li>
+          <li style="margin-bottom: var(--spacing-sm);"><strong>Security & Compliance:</strong> Continuous anti-cheat, fraud detection, and regulatory compliance</li>
+          <li><strong>Feature Development:</strong> Build leaderboards, seasonal events, tournament brackets, and advanced analytics</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

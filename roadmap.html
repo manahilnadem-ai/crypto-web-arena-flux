@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .roadmap-container {
+      position: relative;
+      padding: var(--spacing-2xl) 0;
+    }
+
+    .roadmap-timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: var(--spacing-2xl);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, var(--color-purple-bright), var(--color-blue-bright));
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+      border: 3px solid var(--color-dark-bg);
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 30px;
+      bottom: -var(--spacing-2xl);
+      width: 2px;
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.5), transparent);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--color-cyan-bright);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .timeline-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.3), inset 0 0 20px rgba(6, 182, 212, 0.1);
+      transform: translateX(10px);
+    }
+
+    .timeline-card h3 {
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .timeline-date {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--spacing-md);
+      font-weight: 600;
+    }
+
+    .timeline-description {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .milestones-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+
+    .milestones-list li {
+      display: flex;
+      gap: var(--spacing-md);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .milestones-list li::before {
+      content: '✓';
+      color: var(--color-cyan-bright);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .highlight-section {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(124, 58, 237, 0.15));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      margin-top: var(--spacing-2xl);
+    }
+
+    @media (max-width: 768px) {
+      .roadmap-timeline {
+        padding: 0 0 0 var(--spacing-xl);
+      }
+
+      .timeline-item {
+        padding-left: var(--spacing-lg);
+      }
+
+      .timeline-item::before {
+        left: -15px;
+      }
+
+      .timeline-item::after {
+        left: -2px;
+      }
+
+      .timeline-card:hover {
+        transform: translateX(5px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NEW CLEAN BACKGROUND (same as homepage) -->
+  <div class="bg">
+    <canvas id="ambient"></canvas>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding-top: 100px;">
+      <div class="section-header">
+        <h2>Development Roadmap</h2>
+        <p>Our journey to building the decentralized competitive gaming platform. Phases marked with timelines and key milestones.</p>
+      </div>
+
+      <div class="roadmap-container">
+        <div class="roadmap-timeline">
+          <!-- Phase 1 -->
+          <div class="timeline-item scroll-animate">
+            <div class="phase-badge">Q4 2025 - Q1 2026</div>
+            <div class="timeline-card">
+              <h3>Phase 1: Foundation & Vision</h3>
+              <div class="timeline-date">Now - Q1 2026</div>
+              <p class="timeline-description">
+                Establish the vision, community, and technical foundation for ArenaFlux. Build awareness among competitive gamers and crypto enthusiasts.
+              </p>
+              <ul class="milestones-list">
+                <li>Whitepaper publication & feedback</li>
+                <li>Website & community launch</li>
+                <li>Discord/Telegram community growth to 10K+ members</li>
+                <li>AFX token contract deployment (testnet)</li>
+                <li>Initial smart contract audits</li>
+                <li>Waitlist signups & alpha tester recruitment</li>
+                <li>Partnership discussions with game studios</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="timeline-item scroll-animate">
+            <div class="phase-badge">Q1 - Q2 2026</div>
+            <div class="timeline-card">
+              <h3>Phase 2: Closed Beta & Smart Contracts</h3>
+              <div class="timeline-date">Q1 - Q2 2026</div>
+              <p class="timeline-description">
+                Launch closed beta with core smart contracts, basic tournament infrastructure, and initial game integrations. Test prize pool mechanics and player experience.
+              </p>
+              <ul class="milestones-list">
+                <li>Smart contract prototype on testnet</li>
+                <li>Closed beta for 1,000 alpha testers</li>
+                <li>Integration with CS2 ranked matches (testnet)</li>
+                <li>Prize pool automation & smart contract verification</li>
+                <li>Player dashboard & profile system</li>
+                <li>Leaderboard & ranking system</li>
+                <li>Community feedback loop & iterations</li>
+                <li>Security audit & penetration testing</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="timeline-item scroll-animate">
+            <div class="phase-badge">Q2 - Q3 2026</div>
+            <div class="timeline-card">
+              <h3>Phase 3: Public Beta & Mainnet Launch</h3>
+              <div class="timeline-date">Q2 - Q3 2026</div>
+              <p class="timeline-description">
+                Launch public beta on mainnet with AFX token trading and real prize pools. Expand supported games and announce esports partnerships.
+              </p>
+              <ul class="milestones-list">
+                <li>AFX token launch on mainnet</li>
+                <li>DEX listing & initial liquidity</li>
+                <li>Public beta with 100K+ players</li>
+                <li>CS2 tournaments with real AFX stakes</li>
+                <li>Battle Royale (Warzone/Fortnite) integration</li>
+                <li>First monthly tournament ($50K+ prize pool)</li>
+                <li>Streamer program & affiliate rewards</li>
+                <li>Mobile app beta launch</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="timeline-item scroll-animate">
+            <div class="phase-badge">Q3 - Q4 2026</div>
+            <div class="timeline-card">
+              <h3>Phase 4: Expansion & Esports</h3>
+              <div class="timeline-date">Q3 - Q4 2026</div>
+              <p class="timeline-description">
+                Introduce new game categories, esports partnerships, and expand tournament offerings. Launch seasonal competitions and pro-player support.
+              </p>
+              <ul class="milestones-list">
+                <li>MOBA integration (League of Legends)</li>
+                <li>Fighting games integration (Street Fighter, Tekken)</li>
+                <li>Professional team partnerships</li>
+                <li>Seasonal tournaments ($500K+ prize pool)</li>
+                <li>Ranked ladder seasons with exclusive rewards</li>
+                <li>Advanced analytics & match statistics</li>
+                <li>Anti-cheat improvements & fraud detection</li>
+                <li>Regional servers & global expansion</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 5 -->
+          <div class="timeline-item scroll-animate">
+            <div class="phase-badge">Q4 2026 - Q1 2027</div>
+            <div class="timeline-card">
+              <h3>Phase 5: DAO Governance & Scaling</h3>
+              <div class="timeline-date">Q4 2026 - Q1 2027</div>
+              <p class="timeline-description">
+                Transition to community-governed DAO. Launch governance token voting and cross-chain scaling. Establish ArenaFlux as the primary esports competitive gaming platform.
+              </p>
+              <ul class="milestones-list">
+                <li>DAO governance framework launch</li>
+                <li>AFX staking & voting mechanism</li>
+                <li>Community proposals & decision-making</li>
+                <li>Cross-chain deployment (Polygon, Arbitrum)</li>
+                <li>Sports & Racing game integrations</li>
+                <li>Official esports league partnerships</li>
+                <li>Mobile app full release (iOS & Android)</li>
+                <li>1M+ monthly active players</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 6 -->
+          <div class="timeline-item scroll-animate">
+            <div class="phase-badge">2027 & Beyond</div>
+            <div class="timeline-card">
+              <h3>Phase 6: Enterprise & Future Vision</h3>
+              <div class="timeline-date">2027 & Beyond</div>
+              <p class="timeline-description">
+                Scale to enterprise level with white-label solutions, institutional partnerships, and next-generation features. Explore AI matchmaking and Web3 integrations.
+              </p>
+              <ul class="milestones-list">
+                <li>White-label tournament platform for game studios</li>
+                <li>Institutional partnerships & integrations</li>
+                <li>AI-powered matchmaking algorithms</li>
+                <li>VR/Metaverse tournament support</li>
+                <li>Play-to-earn game collaborations</li>
+                <li>NFT seasonal rewards & cosmetics</li>
+                <li>Multi-chain native interoperability</li>
+                <li>10M+ monthly active players globally</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Focus Areas -->
+      <div class="highlight-section scroll-animate">
+        <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg);">Key Focus Areas</h3>
+        <div class="grid-2 scroll-animate">
+          <div>
+            <h4 style="color: var(--color-blue-bright); margin-bottom: var(--spacing-md);">🎮 Game Integrations</h4>
+            <p style="margin-bottom: 0;">Continuously expand supported games across FPS, MOBA, Battle Royale, Fighting, and Sports categories. Partner directly with game developers for seamless SDKs.</p>
+          </div>
+          <div>
+            <h4 style="color: var(--color-purple-bright); margin-bottom: var(--spacing-md);">🏆 Esports Partnerships</h4>
+            <p style="margin-bottom: 0;">Establish official partnerships with pro teams, streamers, and esports organizations to drive adoption and legitimize competitive gaming on AFX.</p>
+          </div>
+          <div>
+            <h4 style="color: var(--color-cyan); margin-bottom: var(--spacing-md);">🔐 Security & Fairness</h4>
+            <p style="margin-bottom: 0;">Continuous security audits, anti-cheat improvements, and fraud detection. Ensure absolute transparency in prize payouts and match results.</p>
+          </div>
+          <div>
+            <h4 style="color: var(--color-accent-pink); margin-bottom: var(--spacing-md);">🌍 Global Expansion</h4>
+            <p style="margin-bottom: 0;">Deploy regional servers, localize content, and expand into emerging markets. Support multiple languages and comply with regional regulations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waitlist CTA -->
+      <section style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1)); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--border-radius-xl); padding: var(--spacing-2xl); text-align: center; margin-top: var(--spacing-2xl);">
+        <h2 style="margin-bottom: var(--spacing-md);">Be Part of the Future</h2>
+        <p style="max-width: 600px; margin: 0 auto var(--spacing-lg);">
+          Join the waitlist to get early access to closed beta tournaments, exclusive AFX drops, and become a founding member of the competitive gaming revolution.
+        </p>
+        <a href="waitlist.html" class="btn btn-primary btn-lg">Join the Waitlist Now</a>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

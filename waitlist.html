@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Waitlist - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .waitlist-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .waitlist-form-section {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-2xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .waitlist-form-section h2 {
+      color: var(--color-cyan-bright);
+      margin-bottom: var(--spacing-lg);
+      text-align: center;
+    }
+
+    .waitlist-form-section p {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      color: var(--color-text-secondary);
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-2xl);
+    }
+
+    .perk-item {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .perk-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .perk-content h4 {
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-xs);
+      font-size: var(--font-size-sm);
+    }
+
+    .perk-content p {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      margin-bottom: 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--color-purple-bright), var(--color-blue-bright));
+      border-radius: 50%;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+    }
+
+    .step-content h4 {
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-text-primary);
+    }
+
+    .step-content p {
+      margin-bottom: 0;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .faq-section {
+      margin-top: var(--spacing-2xl);
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .faq-header h3 {
+      color: var(--color-cyan-bright);
+      margin-bottom: var(--spacing-md);
+    }
+
+    @media (max-width: 768px) {
+      .perks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .waitlist-container {
+        padding: 0 var(--spacing-md);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"><canvas id="ambient"></canvas></div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding: 100px var(--spacing-xl); min-height: 100vh;">
+      <div class="waitlist-container">
+
+        <!-- Waitlist Form -->
+        <div class="waitlist-form-section scroll-animate">
+          <h2>Join the Waitlist</h2>
+          <p>Secure your spot for early access to ArenaFlux beta tournaments and exclusive AFX rewards.</p>
+
+          <form data-type="waitlist" style="margin-bottom: var(--spacing-xl);">
+            <div class="form-group">
+              <label for="waitlist-email">Email Address</label>
+              <input
+                type="email"
+                id="waitlist-email"
+                name="email"
+                placeholder="your@email.com"
+                required
+                style="width: 100%;"
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Secure My Spot
+            </button>
+          </form>
+
+          <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-align: center;">
+            We respect your privacy. No spam, ever. Unsubscribe anytime.
+          </p>
+        </div>
+
+        <!-- Perks Section -->
+        <div
+          class="scroll-animate"
+          style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+                 border: 1px solid rgba(168, 85, 247, 0.3);
+                 border-radius: var(--border-radius-xl);
+                 padding: var(--spacing-xl);
+                 margin-bottom: var(--spacing-2xl);"
+        >
+          <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg); text-align: center;">
+            Early Access Perks
+          </h3>
+
+          <div class="perks-grid">
+            <div class="perk-item scroll-animate">
+              <div class="perk-icon">🎮</div>
+              <div class="perk-content">
+                <h4>Closed Beta Access</h4>
+                <p>First to test tournaments and new features before public launch</p>
+              </div>
+            </div>
+
+            <div class="perk-item scroll-animate">
+              <div class="perk-icon">💎</div>
+              <div class="perk-content">
+                <h4>Exclusive AFX Drops</h4>
+                <p>Special token allocations for early supporters and testers</p>
+              </div>
+            </div>
+
+            <div class="perk-item scroll-animate">
+              <div class="perk-icon">⚡</div>
+              <div class="perk-content">
+                <h4>Priority Support</h4>
+                <p>Direct access to our development team for feedback and support</p>
+              </div>
+            </div>
+
+            <div class="perk-item scroll-animate">
+              <div class="perk-icon">🏆</div>
+              <div class="perk-content">
+                <h4>Founder Status</h4>
+                <p>Lifetime recognition as a founding member of the platform</p>
+              </div>
+            </div>
+
+            <div class="perk-item scroll-animate">
+              <div class="perk-icon">📈</div>
+              <div class="perk-content">
+                <h4>Early Bird Pricing</h4>
+                <p>Discounted tournament entry fees during beta phase</p>
+              </div>
+            </div>
+
+            <div class="perk-item scroll-animate">
+              <div class="perk-icon">🤝</div>
+              <div class="perk-content">
+                <h4>Community Voice</h4>
+                <p>Shape the platform's future through early feedback opportunities</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- What Happens Next -->
+        <div class="scroll-animate" style="margin-bottom: var(--spacing-2xl);">
+          <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg); text-align: center;">
+            What Happens Next?
+          </h3>
+
+          <div class="step-item scroll-animate">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Join the Waitlist</h4>
+              <p>Submit your email address to secure your spot and early access</p>
+            </div>
+          </div>
+
+          <div class="step-item scroll-animate">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Confirm Your Email</h4>
+              <p>Verify your email to be added to our exclusive beta program</p>
+            </div>
+          </div>
+
+          <div class="step-item scroll-animate">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Get Beta Access</h4>
+              <p>Receive invitations to closed beta tournaments when available</p>
+            </div>
+          </div>
+
+          <div class="step-item scroll-animate">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Compete & Earn</h4>
+              <p>Test tournaments, provide feedback, and claim exclusive AFX rewards</p>
+            </div>
+          </div>
+
+          <div class="step-item scroll-animate">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>Launch Day</h4>
+              <p>Be among the first to compete for real prizes when mainnet launches</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section scroll-animate">
+          <div class="faq-header">
+            <h3>Common Questions</h3>
+          </div>
+
+          <div class="accordion-item scroll-animate">
+            <div class="accordion-header" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); cursor: pointer; margin-bottom: var(--spacing-md);">
+              <strong style="color: var(--color-text-primary);">Is the waitlist free?</strong>
+              <span style="float: right; color: var(--color-cyan-bright); font-weight: bold;">+</span>
+            </div>
+            <div class="accordion-content" style="padding: var(--spacing-lg); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(168, 85, 247, 0.2); border-top: none; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); margin-bottom: var(--spacing-md); display: none;">
+              <p style="color: var(--color-text-secondary);">Yes, completely free. Joining the waitlist gives you early access to closed beta and exclusive AFX rewards with zero cost.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item scroll-animate">
+            <div class="accordion-header" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); cursor: pointer; margin-bottom: var(--spacing-md);">
+              <strong style="color: var(--color-text-primary);">When is the closed beta?</strong>
+              <span style="float: right; color: var(--color-cyan-bright); font-weight: bold;">+</span>
+            </div>
+            <div class="accordion-content" style="padding: var(--spacing-lg); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(168, 85, 247, 0.2); border-top: none; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); margin-bottom: var(--spacing-md); display: none;">
+              <p style="color: var(--color-text-secondary);">Closed beta is planned for Q1 2026. Waitlist members will receive exclusive invitations once beta testing begins.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item scroll-animate">
+            <div class="accordion-header" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); cursor: pointer; margin-bottom: var(--spacing-md);">
+              <strong style="color: var(--color-text-primary);">Do I need crypto experience?</strong>
+              <span style="float: right; color: var(--color-cyan-bright); font-weight: bold;">+</span>
+            </div>
+            <div class="accordion-content" style="padding: var(--spacing-lg); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(168, 85, 247, 0.2); border-top: none; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); margin-bottom: var(--spacing-md); display: none;">
+              <p style="color: var(--color-text-secondary);">No experience necessary! ArenaFlux is designed for competitive gamers first. We'll guide you through buying AFX and joining tournaments step by step.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item scroll-animate">
+            <div class="accordion-header" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); cursor: pointer; margin-bottom: var(--spacing-md);">
+              <strong style="color: var(--color-text-primary);">Will I have to pay to enter tournaments?</strong>
+              <span style="float: right; color: var(--color-cyan-bright); font-weight: bold;">+</span>
+            </div>
+            <div class="accordion-content" style="padding: var(--spacing-lg); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(168, 85, 247, 0.2); border-top: none; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); margin-bottom: var(--spacing-md); display: none;">
+              <p style="color: var(--color-text-secondary);">Yes, tournament entries require AFX stakes (typically $5 USD worth). However, if you win, you'll receive your share of the prize pool instantly via smart contract.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item scroll-animate">
+            <div class="accordion-header" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); padding: var(--spacing-lg); border-radius: var(--border-radius-lg); cursor: pointer;">
+              <strong style="color: var(--color-text-primary);">Which games will be supported?</strong>
+              <span style="float: right; color: var(--color-cyan-bright); font-weight: bold;">+</span>
+            </div>
+            <div class="accordion-content" style="padding: var(--spacing-lg); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(168, 85, 247, 0.2); border-top: none; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); display: none;">
+              <p style="color: var(--color-text-secondary);">We're launching with CS2 and Warzone, expanding to League of Legends, Valorant, Dota 2, Fighting games, and more. Check our roadmap for the full list and launch dates.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA (FIXED + COMPLETED) -->
+        <section
+          class="scroll-animate"
+          style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+                 border: 1px solid rgba(168, 85, 247, 0.3);
+                 border-radius: var(--border-radius-xl);
+                 padding: var(--spacing-2xl);
+                 text-align: center;
+                 margin-top: var(--spacing-2xl);"
+        >
+          <h3 style="margin-bottom: var(--spacing-md);">Ready to Compete?</h3>
+          <p style="max-width: 520px; margin: 0 auto var(--spacing-lg); color: var(--color-text-secondary);">
+            Join the waitlist now to secure early access to beta tournaments and exclusive AFX rewards.
+          </p>
+          <a href="#waitlist-email" class="btn btn-primary btn-lg">Join the Waitlist</a>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Accordion functionality
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', function() {
+        const item = this.parentElement;
+        const content = this.nextElementSibling;
+        const isActive = item.classList.contains('active');
+
+        // Close all other accordions
+        document.querySelectorAll('.accordion-item.active').forEach(active => {
+          if (active !== item) {
+            active.classList.remove('active');
+            active.querySelector('.accordion-content').style.display = 'none';
+            active.querySelector('.accordion-header span').textContent = '+';
+          }
+        });
+
+        // Toggle current
+        if (isActive) {
+          item.classList.remove('active');
+          content.style.display = 'none';
+          this.querySelector('span').textContent = '+';
+        } else {
+          item.classList.add('active');
+          content.style.display = 'block';
+          this.querySelector('span').textContent = '−';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

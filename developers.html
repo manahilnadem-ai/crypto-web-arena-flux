@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Developers - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .developer-section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .sdk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-xl);
+    }
+
+    .sdk-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      transition: all 0.3s ease;
+    }
+
+    .sdk-card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .sdk-card h3 {
+      color: var(--color-cyan-bright);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .coming-soon {
+      display: inline-block;
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      color: var(--color-accent-pink);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .code-block {
+      background: rgba(10, 14, 39, 0.8);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-lg);
+      margin: var(--spacing-lg) 0;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: var(--font-size-sm);
+      color: var(--color-cyan-bright);
+      line-height: 1.6;
+    }
+
+    .doc-section {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+      margin: var(--spacing-xl) 0;
+    }
+
+    @media (max-width: 768px) {
+      .sdk-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"><canvas id="ambient"></canvas></div>
+
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding-top: 100px;">
+      <div class="section-header">
+        <h2>For Developers</h2>
+        <p>Build on ArenaFlux. Integrate tournaments, monetize competitive play, and grow your audience.</p>
+      </div>
+
+      <!-- Developer Services -->
+      <div class="developer-section scroll-animate">
+        <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg);">Platform Services</h3>
+        
+        <div class="sdk-grid">
+          <div class="sdk-card scroll-animate">
+            <h3>ArenaFlux SDK</h3>
+            <span class="coming-soon">Coming Q1 2026</span>
+            <p style="margin-top: var(--spacing-md);">
+              Complete JavaScript/C# SDK for integrating tournaments into your game. Handles match verification, prize distribution, and player rankings.
+            </p>
+            <ul style="margin-left: var(--spacing-lg); margin-top: var(--spacing-md);">
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">REST API for tournament data</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Webhook callbacks for match results</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Leaderboard & rating systems</li>
+              <li style="color: var(--color-text-secondary);">Multi-game support</li>
+            </ul>
+          </div>
+
+          <div class="sdk-card scroll-animate">
+            <h3>White-Label Tournaments</h3>
+            <span class="coming-soon">Coming Q2 2026</span>
+            <p style="margin-top: var(--spacing-md);">
+              Fully customizable tournament platform you can deploy under your own brand. Complete UI/UX templates and game-specific configurations.
+            </p>
+            <ul style="margin-left: var(--spacing-lg); margin-top: var(--spacing-md);">
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Custom branding & UI</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Tournament format templates</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Revenue sharing setup</li>
+              <li style="color: var(--color-text-secondary);">Dedicated support</li>
+            </ul>
+          </div>
+
+          <div class="sdk-card scroll-animate">
+            <h3>Player Authentication</h3>
+            <span class="coming-soon">Coming Q1 2026</span>
+            <p style="margin-top: var(--spacing-md);">
+              OAuth-style integration for player identity. Verify players, manage wallets, and secure match participation across platforms.
+            </p>
+            <ul style="margin-left: var(--spacing-lg); margin-top: var(--spacing-md);">
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Single sign-on (SSO)</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Wallet integration</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Account security</li>
+              <li style="color: var(--color-text-secondary);">Cross-platform linking</li>
+            </ul>
+          </div>
+
+          <div class="sdk-card scroll-animate">
+            <h3>Analytics Dashboard</h3>
+            <span class="coming-soon">Coming Q2 2026</span>
+            <p style="margin-top: var(--spacing-md);">
+              Real-time analytics for tournaments, player engagement, and revenue metrics. Track conversion, retention, and tournament performance.
+            </p>
+            <ul style="margin-left: var(--spacing-lg); margin-top: var(--spacing-md);">
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Live tournament metrics</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Player engagement analytics</li>
+              <li style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Revenue reports</li>
+              <li style="color: var(--color-text-secondary);">Custom dashboards</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integration Example -->
+      <div class="developer-section scroll-animate">
+        <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg);">Quick Integration Example</h3>
+        <p style="margin-bottom: var(--spacing-lg);">
+          Here's a simplified example of how you'd integrate ArenaFlux tournaments into your game using our SDK:
+        </p>
+
+        <div class="code-block scroll-animate">
+const ArenaFlux = require('@arenaflux/sdk');<br><br>
+// Initialize ArenaFlux with your API key<br>
+const af = new ArenaFlux({<br>
+&nbsp;&nbsp;apiKey: 'your-api-key',<br>
+&nbsp;&nbsp;gameId: 'cs2-competitive'<br>
+});<br><br>
+// Create a tournament<br>
+const tournament = await af.tournaments.create({<br>
+&nbsp;&nbsp;name: '5v5 Tournament',<br>
+&nbsp;&nbsp;entryFee: 5, // $5 USD<br>
+&nbsp;&nbsp;maxPlayers: 10,<br>
+&nbsp;&nbsp;prizePool: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;winners: 80,&nbsp;&nbsp;&nbsp;&nbsp;// 80% to winners<br>
+&nbsp;&nbsp;&nbsp;&nbsp;platform: 20&nbsp;&nbsp;&nbsp;&nbsp;// 20% to platform<br>
+&nbsp;&nbsp;}<br>
+});<br><br>
+// Verify match result & distribute prizes<br>
+await af.matches.verify(matchId, result);<br>
+// Smart contract handles AFX distribution automatically
+        </div>
+
+        <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+          Full documentation, SDKs, and code samples available in the <strong>Developer Portal</strong> (launching Q1 2026).
+        </p>
+      </div>
+
+      <!-- Documentation -->
+      <div class="doc-section scroll-animate">
+        <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-lg);">Documentation & Support</h3>
+        <div class="grid-2 scroll-animate">
+          <div>
+            <h4 style="color: var(--color-blue-bright); margin-bottom: var(--spacing-md);">📚 Technical Docs</h4>
+            <p style="margin-bottom: var(--spacing-sm);">Full API reference, smart contract ABIs, and integration guides available on the developer portal.</p>
+            <a href="#" style="color: var(--color-cyan-bright); font-weight: 600;">View Docs →</a>
+          </div>
+          <div>
+            <h4 style="color: var(--color-purple-bright); margin-bottom: var(--spacing-md);">🚀 Get Started</h4>
+            <p style="margin-bottom: var(--spacing-sm);">Step-by-step quickstart guide to integrate ArenaFlux tournaments in under 30 minutes.</p>
+            <a href="#" style="color: var(--color-cyan-bright); font-weight: 600;">Start Building →</a>
+          </div>
+          <div>
+            <h4 style="color: var(--color-cyan); margin-bottom: var(--spacing-md);">💬 Community</h4>
+            <p style="margin-bottom: var(--spacing-sm);">Join our developer Discord community for support, code reviews, and feature requests.</p>
+            <a href="#" style="color: var(--color-cyan-bright); font-weight: 600;">Join Discord →</a>
+          </div>
+          <div>
+            <h4 style="color: var(--color-accent-pink); margin-bottom: var(--spacing-md);">🎁 Incentives</h4>
+            <p style="margin-bottom: var(--spacing-sm);">Earn AFX rewards for integrations, bug bounties, and community contributions.</p>
+            <a href="#" style="color: var(--color-cyan-bright); font-weight: 600;">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partnership -->
+      <section
+  class="scroll-animate"
+  style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+         border: 1px solid rgba(168, 85, 247, 0.3);
+         border-radius: var(--border-radius-xl);
+         padding: var(--spacing-2xl);
+         text-align: center;
+         margin-top: var(--spacing-2xl);">
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

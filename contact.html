@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-2xl);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-form-section {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-xl);
+    }
+
+    .contact-form-section h2 {
+      color: var(--color-cyan-bright);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-info-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-lg);
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+    }
+
+    .info-icon {
+      font-size: 2rem;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .info-card h3 {
+      color: var(--color-text-primary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .info-card p {
+      margin-bottom: 0;
+    }
+
+    .info-card a {
+      color: var(--color-cyan-bright);
+      font-weight: 600;
+    }
+
+    .social-section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-lg);
+    }
+
+    .social-section h3 {
+      color: var(--color-cyan-bright);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+    }
+
+    .social-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-lg);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: var(--border-radius-lg);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-item:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .social-item-icon {
+      font-size: 2rem;
+    }
+
+    .social-item a {
+      color: var(--color-cyan-bright);
+      font-weight: 600;
+      font-size: var(--font-size-sm);
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NEW CLEAN BACKGROUND (same as homepage) -->
+  <div class="bg">
+    <canvas id="ambient"></canvas>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding-top: 100px;">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Have questions or interested in partnering? We'd love to hear from you.</p>
+      </div>
+
+      <div class="contact-container">
+        <!-- Contact Form -->
+        <div class="contact-form-section scroll-animate">
+          <h2>Send us a Message</h2>
+
+          <form data-type="contact">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Your name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="your@email.com"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Tell us more about your inquiry..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Send Message
+            </button>
+
+            <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); text-align: center; margin-top: var(--spacing-lg);">
+              We'll respond within 24 hours during business days.
+            </p>
+          </form>
+        </div>
+
+        <!-- Contact Info & Socials -->
+        <div class="contact-info-section scroll-animate">
+          <!-- Direct Contact -->
+          <div class="info-card scroll-animate">
+            <div class="info-icon">📧</div>
+            <h3>Email</h3>
+            <p>
+              <strong>General:</strong> <a href="mailto:hello@arenaflux.io">hello@arenaflux.io</a><br>
+              <strong>Support:</strong> <a href="mailto:support@arenaflux.io">support@arenaflux.io</a><br>
+              <strong>Partnerships:</strong> <a href="mailto:partners@arenaflux.io">partners@arenaflux.io</a>
+            </p>
+          </div>
+
+          <!-- Social Media -->
+          <div class="social-section scroll-animate">
+            <h3>Join Our Community</h3>
+            <div class="social-grid">
+              <div class="social-item scroll-animate">
+                <div class="social-item-icon">💬</div>
+                <a href="https://discord.gg/arenaflux" target="_blank" rel="noopener noreferrer">Discord</a>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: 0;">Join our community</p>
+              </div>
+              <div class="social-item scroll-animate">
+                <div class="social-item-icon">𝕏</div>
+                <a href="https://twitter.com/arenaflux" target="_blank" rel="noopener noreferrer">Twitter</a>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: 0;">Follow updates</p>
+              </div>
+              <div class="social-item scroll-animate">
+                <div class="social-item-icon">✈️</div>
+                <a href="https://t.me/arenaflux" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: 0;">Get announcements</p>
+              </div>
+              <div class="social-item scroll-animate">
+                <div class="social-item-icon">🔗</div>
+                <a href="https://github.com/arenaflux" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <p style="font-size: var(--font-size-xs); color: var(--color-text-muted); margin-bottom: 0;">View code</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partnership Inquiry -->
+          <div class="info-card scroll-animate">
+            <div class="info-icon">🤝</div>
+            <h3>Partnership Opportunities</h3>
+            <p>
+              Interested in integrating ArenaFlux into your game or platform? Let's discuss collaboration opportunities.
+            </p>
+          </div>
+
+          <!-- Responsible Gaming -->
+          <div class="info-card scroll-animate" style="border-color: rgba(236, 72, 153, 0.3);">
+            <div class="info-icon">🆘</div>
+            <h3>Responsible Gaming Support</h3>
+            <p style="font-size: var(--font-size-sm);">
+              If you need support with responsible gaming, please reach out to our support team or visit established resources like <strong>GamCare.org.uk</strong> or <strong>NCPGs.org.uk</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office Address (Optional) -->
+      <section class="scroll-animate" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--border-radius-xl); padding: var(--spacing-xl); margin-top: var(--spacing-2xl); text-align: center;">
+        <h3 style="color: var(--color-cyan-bright); margin-bottom: var(--spacing-md);">Business Information</h3>
+        <p style="max-width: 600px; margin: 0 auto;">
+          <strong>ArenaFlux</strong> is a distributed team working across multiple regions. We primarily communicate through digital channels but welcome all inquiries via email or community channels.
+        </p>
+      </section>
+
+      <!-- Waitlist CTA -->
+      <section class="scroll-animate" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1)); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--border-radius-xl); padding: var(--spacing-2xl); text-align: center; margin-top: var(--spacing-2xl);">
+        <h3 style="margin-bottom: var(--spacing-md);">Ready to Compete?</h3>
+        <p style="max-width: 600px; margin: 0 auto var(--spacing-lg); color: var(--color-text-secondary);">
+          Join the waitlist for early access to closed beta tournaments and exclusive AFX rewards.
+        </p>
+        <a href="waitlist.html" class="btn btn-primary btn-lg">Join the Waitlist</a>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About ArenaFlux</h4>
+        <p>The decentralized engine for the next generation of competitive gaming. Powering tournaments through automated smart contracts.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="whitepaper.html">Whitepaper</a></li>
+          <li><a href="developers.html">Developer SDK</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Community</h4>
+        <div class="social-links">
+          <a href="#" title="Discord">🔗</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Telegram">✈</a>
+          <a href="#" title="Email">📧</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved. | <em>ArenaFlux is a conceptual project. Do your own research.</em></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

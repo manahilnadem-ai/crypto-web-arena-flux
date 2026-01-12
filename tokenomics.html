@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokenomics - ArenaFlux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* --- styles unchanged --- */
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-2xl);
+      align-items: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+    .token-chart {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-2xl);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .token-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--color-blue-bright) 0deg 144deg,
+        var(--color-purple-bright) 144deg 216deg,
+        var(--color-cyan) 216deg 252deg,
+        var(--color-accent-pink) 252deg 288deg,
+        var(--color-accent) 288deg 360deg
+      );
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+      position: relative;
+    }
+    .token-center {
+      position: absolute;
+      inset: 40px;
+      background: var(--color-dark-bg);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(168, 85, 247, 0.3);
+    }
+    .token-amount {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-cyan-bright);
+    }
+    .token-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+    }
+    .allocation-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+    .allocation-item {
+      display: flex;
+      gap: var(--spacing-lg);
+    }
+    .allocation-color {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--border-radius-md);
+    }
+    .allocation-item:nth-child(1) .allocation-color { background: var(--color-blue-bright); }
+    .allocation-item:nth-child(2) .allocation-color { background: var(--color-purple-bright); }
+    .allocation-item:nth-child(3) .allocation-color { background: var(--color-cyan); }
+    .allocation-item:nth-child(4) .allocation-color { background: var(--color-accent-pink); }
+    .allocation-item:nth-child(5) .allocation-color { background: var(--color-accent); }
+
+    @media (max-width: 768px) {
+      .tokenomics-grid { grid-template-columns: 1fr; }
+      .token-circle { width: 200px; height: 200px; }
+      .token-center { inset: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg"><canvas id="ambient"></canvas></div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">ArenaFlux</div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="games.html">Games</a>
+        <a href="tokenomics.html">Tokenomics</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="developers.html">Developers</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-mobile-cta">
+          <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+          <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </nav>
+      <div class="header-buttons">
+        <a href="whitepaper.html" class="btn btn-secondary btn-sm">Read Whitepaper</a>
+        <a href="waitlist.html" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <section style="padding-top:100px;">
+      <div class="section-header">
+        <h2>AFX Tokenomics</h2>
+        <p>Designed for long-term sustainability through a deflationary tournament-fee cycle.</p>
+      </div>
+
+      <div class="tokenomics-grid">
+        <div class="token-chart scroll-animate">
+          <div class="token-circle">
+            <div class="token-center">
+              <div class="token-amount">1B</div>
+              <div class="token-label">AFX Tokens</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="allocation-list scroll-animate">
+          <div class="allocation-item scroll-animate">
+            <div class="allocation-color"></div>
+            <div>
+              <strong>Player Rewards</strong> – 40%
+              <p>Tournaments & seasonal incentives</p>
+            </div>
+          </div>
+          <div class="allocation-item scroll-animate">
+            <div class="allocation-color"></div>
+            <div>
+              <strong>Development</strong> – 25%
+              <p>Core platform & integrations</p>
+            </div>
+          </div>
+          <div class="allocation-item scroll-animate">
+            <div class="allocation-color"></div>
+            <div>
+              <strong>Liquidity</strong> – 15%
+              <p>DEX pools & market stability</p>
+            </div>
+          </div>
+          <div class="allocation-item scroll-animate">
+            <div class="allocation-color"></div>
+            <div>
+              <strong>Marketing</strong> – 10%
+              <p>Esports & community growth</p>
+            </div>
+          </div>
+          <div class="allocation-item scroll-animate">
+            <div class="allocation-color"></div>
+            <div>
+              <strong>Team & Advisors</strong> – 10%
+              <p>4-year vesting with cliff</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Use Cases -->
+      <section class="scroll-animate" style="background:linear-gradient(135deg,rgba(6,182,212,.1),rgba(124,58,237,.1));
+        border:1px solid rgba(168,85,247,.3); border-radius:var(--border-radius-xl); padding:var(--spacing-xl);">
+        <h3>AFX Use Cases</h3>
+        <div class="grid-2">
+          <div class="scroll-animate">Tournament Entry</div>
+          <div class="scroll-animate">Governance</div>
+          <div class="scroll-animate">Staking Rewards</div>
+          <div class="scroll-animate">Trading & Liquidity</div>
+        </div>
+      </section>
+
+      <!-- Price Drivers -->
+      <section class="scroll-animate" style="background:rgba(255,255,255,.05);
+        border:1px solid rgba(168,85,247,.3); border-radius:var(--border-radius-xl);
+        padding:var(--spacing-xl); margin-top:var(--spacing-2xl);">
+        <h3>Long-Term Price Drivers</h3>
+        <div class="grid-2">
+          <div class="scroll-animate">📊 Growing Tournament Volume</div>
+          <div class="scroll-animate">🎮 New Game Integrations</div>
+          <div class="scroll-animate">🏆 Esports Partnerships</div>
+          <div class="scroll-animate">💰 Yield Opportunities</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ArenaFlux. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
